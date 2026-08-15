@@ -1,0 +1,13 @@
+[project]
+name = "mtr-schedule"
+version = "0.1.0"
+description = "Capture Hong Kong MTR next-train arrivals from the public DATA.GOV.HK API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["mtr_schedule*"]
+
+[tool.setuptools.package-data]
+mtr_schedule = ["stations.json"]

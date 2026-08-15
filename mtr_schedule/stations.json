@@ -1,0 +1,1787 @@
+{
+  "source": {
+    "stations_csv": "https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv",
+    "api_spec": "https://opendata.mtr.com.hk/doc/Next_Train_API_Spec_v1.7.pdf",
+    "data_dictionary": "https://opendata.mtr.com.hk/doc/Next_Train_DataDictionary_v1.7.pdf",
+    "dataset": "https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data",
+    "attribution": "MTR Corporation Limited via DATA.GOV.HK",
+    "captured_at": "2026-08-15"
+  },
+  "lines": [
+    {
+      "code": "AEL",
+      "name_en": "Airport Express",
+      "name_zh": "機場快綫",
+      "up_destinations": [
+        "AIR",
+        "AWE"
+      ],
+      "down_destinations": [
+        "HOK"
+      ],
+      "stations": [
+        {
+          "code": "AWE",
+          "id": "56",
+          "name_en": "AsiaWorld-Expo",
+          "name_zh": "博覽館"
+        },
+        {
+          "code": "AIR",
+          "id": "47",
+          "name_en": "Airport",
+          "name_zh": "機場"
+        },
+        {
+          "code": "TSY",
+          "id": "46",
+          "name_en": "Tsing Yi",
+          "name_zh": "青衣"
+        },
+        {
+          "code": "KOW",
+          "id": "45",
+          "name_en": "Kowloon",
+          "name_zh": "九龍"
+        },
+        {
+          "code": "HOK",
+          "id": "44",
+          "name_en": "Hong Kong",
+          "name_zh": "香港"
+        }
+      ]
+    },
+    {
+      "code": "TCL",
+      "name_en": "Tung Chung Line",
+      "name_zh": "東涌綫",
+      "up_destinations": [
+        "TUC"
+      ],
+      "down_destinations": [
+        "HOK"
+      ],
+      "stations": [
+        {
+          "code": "TUC",
+          "id": "43",
+          "name_en": "Tung Chung",
+          "name_zh": "東涌"
+        },
+        {
+          "code": "SUN",
+          "id": "54",
+          "name_en": "Sunny Bay",
+          "name_zh": "欣澳"
+        },
+        {
+          "code": "TSY",
+          "id": "42",
+          "name_en": "Tsing Yi",
+          "name_zh": "青衣"
+        },
+        {
+          "code": "LAK",
+          "id": "21",
+          "name_en": "Lai King",
+          "name_zh": "茘景"
+        },
+        {
+          "code": "NAC",
+          "id": "53",
+          "name_en": "Nam Cheong",
+          "name_zh": "南昌"
+        },
+        {
+          "code": "OLY",
+          "id": "41",
+          "name_en": "Olympic",
+          "name_zh": "奧運"
+        },
+        {
+          "code": "KOW",
+          "id": "40",
+          "name_en": "Kowloon",
+          "name_zh": "九龍"
+        },
+        {
+          "code": "HOK",
+          "id": "39",
+          "name_en": "Hong Kong",
+          "name_zh": "香港"
+        }
+      ]
+    },
+    {
+      "code": "TML",
+      "name_en": "Tuen Ma Line",
+      "name_zh": "屯馬綫",
+      "up_destinations": [
+        "TUM"
+      ],
+      "down_destinations": [
+        "WKS"
+      ],
+      "stations": [
+        {
+          "code": "WKS",
+          "id": "103",
+          "name_en": "Wu Kai Sha",
+          "name_zh": "烏溪沙"
+        },
+        {
+          "code": "MOS",
+          "id": "102",
+          "name_en": "Ma On Shan",
+          "name_zh": "馬鞍山"
+        },
+        {
+          "code": "HEO",
+          "id": "101",
+          "name_en": "Heng On",
+          "name_zh": "恆安"
+        },
+        {
+          "code": "TSH",
+          "id": "100",
+          "name_en": "Tai Shui Hang",
+          "name_zh": "大水坑"
+        },
+        {
+          "code": "SHM",
+          "id": "99",
+          "name_en": "Shek Mun",
+          "name_zh": "石門"
+        },
+        {
+          "code": "CIO",
+          "id": "98",
+          "name_en": "City One",
+          "name_zh": "第一城"
+        },
+        {
+          "code": "STW",
+          "id": "97",
+          "name_en": "Sha Tin Wai",
+          "name_zh": "沙田圍"
+        },
+        {
+          "code": "CKT",
+          "id": "96",
+          "name_en": "Che Kung Temple",
+          "name_zh": "車公廟"
+        },
+        {
+          "code": "TAW",
+          "id": "67",
+          "name_en": "Tai Wai",
+          "name_zh": "大圍"
+        },
+        {
+          "code": "HIK",
+          "id": "90",
+          "name_en": "Hin Keng",
+          "name_zh": "顯徑"
+        },
+        {
+          "code": "DIH",
+          "id": "11",
+          "name_en": "Diamond Hill",
+          "name_zh": "鑽石山"
+        },
+        {
+          "code": "KAT",
+          "id": "91",
+          "name_en": "Kai Tak",
+          "name_zh": "啟德"
+        },
+        {
+          "code": "SUW",
+          "id": "92",
+          "name_en": "Sung Wong Toi",
+          "name_zh": "宋皇臺"
+        },
+        {
+          "code": "TKW",
+          "id": "93",
+          "name_en": "To Kwa Wan",
+          "name_zh": "土瓜灣"
+        },
+        {
+          "code": "HOM",
+          "id": "84",
+          "name_en": "Ho Man Tin",
+          "name_zh": "何文田"
+        },
+        {
+          "code": "HUH",
+          "id": "64",
+          "name_en": "Hung Hom",
+          "name_zh": "紅磡"
+        },
+        {
+          "code": "ETS",
+          "id": "80",
+          "name_en": "East Tsim Sha Tsui",
+          "name_zh": "尖東"
+        },
+        {
+          "code": "AUS",
+          "id": "111",
+          "name_en": "Austin",
+          "name_zh": "柯士甸"
+        },
+        {
+          "code": "NAC",
+          "id": "53",
+          "name_en": "Nam Cheong",
+          "name_zh": "南昌"
+        },
+        {
+          "code": "MEF",
+          "id": "20",
+          "name_en": "Mei Foo",
+          "name_zh": "美孚"
+        },
+        {
+          "code": "TWW",
+          "id": "114",
+          "name_en": "Tsuen Wan West",
+          "name_zh": "荃灣西"
+        },
+        {
+          "code": "KSR",
+          "id": "115",
+          "name_en": "Kam Sheung Road",
+          "name_zh": "錦上路"
+        },
+        {
+          "code": "YUL",
+          "id": "116",
+          "name_en": "Yuen Long",
+          "name_zh": "元朗"
+        },
+        {
+          "code": "LOP",
+          "id": "117",
+          "name_en": "Long Ping",
+          "name_zh": "朗屏"
+        },
+        {
+          "code": "TIS",
+          "id": "118",
+          "name_en": "Tin Shui Wai",
+          "name_zh": "天水圍"
+        },
+        {
+          "code": "SIH",
+          "id": "119",
+          "name_en": "Siu Hong",
+          "name_zh": "兆康"
+        },
+        {
+          "code": "TUM",
+          "id": "120",
+          "name_en": "Tuen Mun",
+          "name_zh": "屯門"
+        }
+      ]
+    },
+    {
+      "code": "TKL",
+      "name_en": "Tseung Kwan O Line",
+      "name_zh": "將軍澳綫",
+      "up_destinations": [
+        "POA",
+        "LHP"
+      ],
+      "down_destinations": [
+        "TIK",
+        "NOP"
+      ],
+      "stations": [
+        {
+          "code": "POA",
+          "id": "52",
+          "name_en": "Po Lam",
+          "name_zh": "寶琳"
+        },
+        {
+          "code": "HAH",
+          "id": "51",
+          "name_en": "Hang Hau",
+          "name_zh": "坑口"
+        },
+        {
+          "code": "TKO",
+          "id": "50",
+          "name_en": "Tseung Kwan O",
+          "name_zh": "將軍澳"
+        },
+        {
+          "code": "TIK",
+          "id": "49",
+          "name_en": "Tiu Keng Leng",
+          "name_zh": "調景嶺"
+        },
+        {
+          "code": "YAT",
+          "id": "48",
+          "name_en": "Yau Tong",
+          "name_zh": "油塘"
+        },
+        {
+          "code": "QUB",
+          "id": "32",
+          "name_en": "Quarry Bay",
+          "name_zh": "鰂魚涌"
+        },
+        {
+          "code": "NOP",
+          "id": "31",
+          "name_en": "North Point",
+          "name_zh": "北角"
+        },
+        {
+          "code": "LHP",
+          "id": "57",
+          "name_en": "LOHAS Park",
+          "name_zh": "康城"
+        }
+      ]
+    },
+    {
+      "code": "EAL",
+      "name_en": "East Rail Line",
+      "name_zh": "東鐵綫",
+      "up_destinations": [
+        "LMC",
+        "LOW",
+        "SHS",
+        "TAP",
+        "RAC",
+        "FOT",
+        "SHT"
+      ],
+      "down_destinations": [
+        "ADM",
+        "HUH",
+        "MKK"
+      ],
+      "stations": [
+        {
+          "code": "LOW",
+          "id": "76",
+          "name_en": "Lo Wu",
+          "name_zh": "羅湖"
+        },
+        {
+          "code": "SHS",
+          "id": "75",
+          "name_en": "Sheung Shui",
+          "name_zh": "上水"
+        },
+        {
+          "code": "FAN",
+          "id": "74",
+          "name_en": "Fanling",
+          "name_zh": "粉嶺"
+        },
+        {
+          "code": "TWO",
+          "id": "73",
+          "name_en": "Tai Wo",
+          "name_zh": "太和"
+        },
+        {
+          "code": "TAP",
+          "id": "72",
+          "name_en": "Tai Po Market",
+          "name_zh": "大埔墟"
+        },
+        {
+          "code": "UNI",
+          "id": "71",
+          "name_en": "University",
+          "name_zh": "大學"
+        },
+        {
+          "code": "FOT",
+          "id": "69",
+          "name_en": "Fo Tan",
+          "name_zh": "火炭"
+        },
+        {
+          "code": "SHT",
+          "id": "68",
+          "name_en": "Sha Tin",
+          "name_zh": "沙田"
+        },
+        {
+          "code": "TAW",
+          "id": "67",
+          "name_en": "Tai Wai",
+          "name_zh": "大圍"
+        },
+        {
+          "code": "KOT",
+          "id": "8",
+          "name_en": "Kowloon Tong",
+          "name_zh": "九龍塘"
+        },
+        {
+          "code": "MKK",
+          "id": "65",
+          "name_en": "Mong Kok East",
+          "name_zh": "旺角東"
+        },
+        {
+          "code": "HUH",
+          "id": "64",
+          "name_en": "Hung Hom",
+          "name_zh": "紅磡"
+        },
+        {
+          "code": "EXC",
+          "id": "94",
+          "name_en": "Exhibition Centre",
+          "name_zh": "會展"
+        },
+        {
+          "code": "ADM",
+          "id": "2",
+          "name_en": "Admiralty",
+          "name_zh": "金鐘"
+        },
+        {
+          "code": "LMC",
+          "id": "78",
+          "name_en": "Lok Ma Chau",
+          "name_zh": "落馬洲"
+        },
+        {
+          "code": "RAC",
+          "id": null,
+          "name_en": "Racecourse",
+          "name_zh": "馬場"
+        }
+      ]
+    },
+    {
+      "code": "SIL",
+      "name_en": "South Island Line",
+      "name_zh": "南港島綫",
+      "up_destinations": [
+        "SOH"
+      ],
+      "down_destinations": [
+        "ADM"
+      ],
+      "stations": [
+        {
+          "code": "ADM",
+          "id": "2",
+          "name_en": "Admiralty",
+          "name_zh": "金鐘"
+        },
+        {
+          "code": "OCP",
+          "id": "86",
+          "name_en": "Ocean Park",
+          "name_zh": "海洋公園"
+        },
+        {
+          "code": "WCH",
+          "id": "87",
+          "name_en": "Wong Chuk Hang",
+          "name_zh": "黃竹坑"
+        },
+        {
+          "code": "LET",
+          "id": "88",
+          "name_en": "Lei Tung",
+          "name_zh": "利東"
+        },
+        {
+          "code": "SOH",
+          "id": "89",
+          "name_en": "South Horizons",
+          "name_zh": "海怡半島"
+        }
+      ]
+    },
+    {
+      "code": "TWL",
+      "name_en": "Tsuen Wan Line",
+      "name_zh": "荃灣綫",
+      "up_destinations": [
+        "TSW"
+      ],
+      "down_destinations": [
+        "CEN"
+      ],
+      "stations": [
+        {
+          "code": "TSW",
+          "id": "25",
+          "name_en": "Tsuen Wan",
+          "name_zh": "荃灣"
+        },
+        {
+          "code": "TWH",
+          "id": "24",
+          "name_en": "Tai Wo Hau",
+          "name_zh": "大窩口"
+        },
+        {
+          "code": "KWH",
+          "id": "23",
+          "name_en": "Kwai Hing",
+          "name_zh": "葵興"
+        },
+        {
+          "code": "KWF",
+          "id": "22",
+          "name_en": "Kwai Fong",
+          "name_zh": "葵芳"
+        },
+        {
+          "code": "LAK",
+          "id": "21",
+          "name_en": "Lai King",
+          "name_zh": "茘景"
+        },
+        {
+          "code": "MEF",
+          "id": "20",
+          "name_en": "Mei Foo",
+          "name_zh": "美孚"
+        },
+        {
+          "code": "LCK",
+          "id": "19",
+          "name_en": "Lai Chi Kok",
+          "name_zh": "茘枝角"
+        },
+        {
+          "code": "CSW",
+          "id": "18",
+          "name_en": "Cheung Sha Wan",
+          "name_zh": "長沙灣"
+        },
+        {
+          "code": "SSP",
+          "id": "17",
+          "name_en": "Sham Shui Po",
+          "name_zh": "深水埗"
+        },
+        {
+          "code": "PRE",
+          "id": "16",
+          "name_en": "Prince Edward",
+          "name_zh": "太子"
+        },
+        {
+          "code": "MOK",
+          "id": "6",
+          "name_en": "Mong Kok",
+          "name_zh": "旺角"
+        },
+        {
+          "code": "YMT",
+          "id": "5",
+          "name_en": "Yau Ma Tei",
+          "name_zh": "油麻地"
+        },
+        {
+          "code": "JOR",
+          "id": "4",
+          "name_en": "Jordan",
+          "name_zh": "佐敦"
+        },
+        {
+          "code": "TST",
+          "id": "3",
+          "name_en": "Tsim Sha Tsui",
+          "name_zh": "尖沙咀"
+        },
+        {
+          "code": "ADM",
+          "id": "2",
+          "name_en": "Admiralty",
+          "name_zh": "金鐘"
+        },
+        {
+          "code": "CEN",
+          "id": "1",
+          "name_en": "Central",
+          "name_zh": "中環"
+        }
+      ]
+    },
+    {
+      "code": "ISL",
+      "name_en": "Island Line",
+      "name_zh": "港島綫",
+      "up_destinations": [
+        "CHW"
+      ],
+      "down_destinations": [
+        "KET"
+      ],
+      "stations": [
+        {
+          "code": "CHW",
+          "id": "37",
+          "name_en": "Chai Wan",
+          "name_zh": "柴灣"
+        },
+        {
+          "code": "HFC",
+          "id": "36",
+          "name_en": "Heng Fa Chuen",
+          "name_zh": "杏花邨"
+        },
+        {
+          "code": "SKW",
+          "id": "35",
+          "name_en": "Shau Kei Wan",
+          "name_zh": "筲箕灣"
+        },
+        {
+          "code": "SWH",
+          "id": "34",
+          "name_en": "Sai Wan Ho",
+          "name_zh": "西灣河"
+        },
+        {
+          "code": "TAK",
+          "id": "33",
+          "name_en": "Tai Koo",
+          "name_zh": "太古"
+        },
+        {
+          "code": "QUB",
+          "id": "32",
+          "name_en": "Quarry Bay",
+          "name_zh": "鰂魚涌"
+        },
+        {
+          "code": "NOP",
+          "id": "31",
+          "name_en": "North Point",
+          "name_zh": "北角"
+        },
+        {
+          "code": "FOH",
+          "id": "30",
+          "name_en": "Fortress Hill",
+          "name_zh": "炮台山"
+        },
+        {
+          "code": "TIH",
+          "id": "29",
+          "name_en": "Tin Hau",
+          "name_zh": "天后"
+        },
+        {
+          "code": "CAB",
+          "id": "28",
+          "name_en": "Causeway Bay",
+          "name_zh": "銅鑼灣"
+        },
+        {
+          "code": "WAC",
+          "id": "27",
+          "name_en": "Wan Chai",
+          "name_zh": "灣仔"
+        },
+        {
+          "code": "ADM",
+          "id": "2",
+          "name_en": "Admiralty",
+          "name_zh": "金鐘"
+        },
+        {
+          "code": "CEN",
+          "id": "1",
+          "name_en": "Central",
+          "name_zh": "中環"
+        },
+        {
+          "code": "SHW",
+          "id": "26",
+          "name_en": "Sheung Wan",
+          "name_zh": "上環"
+        },
+        {
+          "code": "SYP",
+          "id": "81",
+          "name_en": "Sai Ying Pun",
+          "name_zh": "西營盤"
+        },
+        {
+          "code": "HKU",
+          "id": "82",
+          "name_en": "HKU",
+          "name_zh": "香港大學"
+        },
+        {
+          "code": "KET",
+          "id": "83",
+          "name_en": "Kennedy Town",
+          "name_zh": "堅尼地城"
+        }
+      ]
+    },
+    {
+      "code": "KTL",
+      "name_en": "Kwun Tong Line",
+      "name_zh": "觀塘綫",
+      "up_destinations": [
+        "TIK"
+      ],
+      "down_destinations": [
+        "WHA"
+      ],
+      "stations": [
+        {
+          "code": "TIK",
+          "id": "49",
+          "name_en": "Tiu Keng Leng",
+          "name_zh": "調景嶺"
+        },
+        {
+          "code": "YAT",
+          "id": "48",
+          "name_en": "Yau Tong",
+          "name_zh": "油塘"
+        },
+        {
+          "code": "LAT",
+          "id": "38",
+          "name_en": "Lam Tin",
+          "name_zh": "藍田"
+        },
+        {
+          "code": "KWT",
+          "id": "15",
+          "name_en": "Kwun Tong",
+          "name_zh": "觀塘"
+        },
+        {
+          "code": "NTK",
+          "id": "14",
+          "name_en": "Ngau Tau Kok",
+          "name_zh": "牛頭角"
+        },
+        {
+          "code": "KOB",
+          "id": "13",
+          "name_en": "Kowloon Bay",
+          "name_zh": "九龍灣"
+        },
+        {
+          "code": "CHH",
+          "id": "12",
+          "name_en": "Choi Hung",
+          "name_zh": "彩虹"
+        },
+        {
+          "code": "DIH",
+          "id": "11",
+          "name_en": "Diamond Hill",
+          "name_zh": "鑽石山"
+        },
+        {
+          "code": "WTS",
+          "id": "10",
+          "name_en": "Wong Tai Sin",
+          "name_zh": "黃大仙"
+        },
+        {
+          "code": "LOF",
+          "id": "9",
+          "name_en": "Lok Fu",
+          "name_zh": "樂富"
+        },
+        {
+          "code": "KOT",
+          "id": "8",
+          "name_en": "Kowloon Tong",
+          "name_zh": "九龍塘"
+        },
+        {
+          "code": "SKM",
+          "id": "7",
+          "name_en": "Shek Kip Mei",
+          "name_zh": "石硤尾"
+        },
+        {
+          "code": "PRE",
+          "id": "16",
+          "name_en": "Prince Edward",
+          "name_zh": "太子"
+        },
+        {
+          "code": "MOK",
+          "id": "6",
+          "name_en": "Mong Kok",
+          "name_zh": "旺角"
+        },
+        {
+          "code": "YMT",
+          "id": "5",
+          "name_en": "Yau Ma Tei",
+          "name_zh": "油麻地"
+        },
+        {
+          "code": "HOM",
+          "id": "84",
+          "name_en": "Ho Man Tin",
+          "name_zh": "何文田"
+        },
+        {
+          "code": "WHA",
+          "id": "85",
+          "name_en": "Whampoa",
+          "name_zh": "黃埔"
+        }
+      ]
+    },
+    {
+      "code": "DRL",
+      "name_en": "Disneyland Resort Line",
+      "name_zh": "迪士尼綫",
+      "up_destinations": [
+        "SUN"
+      ],
+      "down_destinations": [
+        "DIS"
+      ],
+      "stations": [
+        {
+          "code": "SUN",
+          "id": "54",
+          "name_en": "Sunny Bay",
+          "name_zh": "欣澳"
+        },
+        {
+          "code": "DIS",
+          "id": "55",
+          "name_en": "Disneyland Resort",
+          "name_zh": "迪士尼"
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "code": "ADM",
+      "id": "2",
+      "name_en": "Admiralty",
+      "name_zh": "金鐘",
+      "lines": [
+        "EAL",
+        "ISL",
+        "TWL",
+        "SIL"
+      ]
+    },
+    {
+      "code": "AIR",
+      "id": "47",
+      "name_en": "Airport",
+      "name_zh": "機場",
+      "lines": [
+        "AEL"
+      ]
+    },
+    {
+      "code": "AUS",
+      "id": "111",
+      "name_en": "Austin",
+      "name_zh": "柯士甸",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "AWE",
+      "id": "56",
+      "name_en": "AsiaWorld-Expo",
+      "name_zh": "博覽館",
+      "lines": [
+        "AEL"
+      ]
+    },
+    {
+      "code": "CAB",
+      "id": "28",
+      "name_en": "Causeway Bay",
+      "name_zh": "銅鑼灣",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "CEN",
+      "id": "1",
+      "name_en": "Central",
+      "name_zh": "中環",
+      "lines": [
+        "ISL",
+        "TWL"
+      ]
+    },
+    {
+      "code": "CHH",
+      "id": "12",
+      "name_en": "Choi Hung",
+      "name_zh": "彩虹",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "CHW",
+      "id": "37",
+      "name_en": "Chai Wan",
+      "name_zh": "柴灣",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "CIO",
+      "id": "98",
+      "name_en": "City One",
+      "name_zh": "第一城",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "CKT",
+      "id": "96",
+      "name_en": "Che Kung Temple",
+      "name_zh": "車公廟",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "CSW",
+      "id": "18",
+      "name_en": "Cheung Sha Wan",
+      "name_zh": "長沙灣",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "DIH",
+      "id": "11",
+      "name_en": "Diamond Hill",
+      "name_zh": "鑽石山",
+      "lines": [
+        "KTL",
+        "TML"
+      ]
+    },
+    {
+      "code": "DIS",
+      "id": "55",
+      "name_en": "Disneyland Resort",
+      "name_zh": "迪士尼",
+      "lines": [
+        "DRL"
+      ]
+    },
+    {
+      "code": "ETS",
+      "id": "80",
+      "name_en": "East Tsim Sha Tsui",
+      "name_zh": "尖東",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "EXC",
+      "id": "94",
+      "name_en": "Exhibition Centre",
+      "name_zh": "會展",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "FAN",
+      "id": "74",
+      "name_en": "Fanling",
+      "name_zh": "粉嶺",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "FOH",
+      "id": "30",
+      "name_en": "Fortress Hill",
+      "name_zh": "炮台山",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "FOT",
+      "id": "69",
+      "name_en": "Fo Tan",
+      "name_zh": "火炭",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "HAH",
+      "id": "51",
+      "name_en": "Hang Hau",
+      "name_zh": "坑口",
+      "lines": [
+        "TKL"
+      ]
+    },
+    {
+      "code": "HEO",
+      "id": "101",
+      "name_en": "Heng On",
+      "name_zh": "恆安",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "HFC",
+      "id": "36",
+      "name_en": "Heng Fa Chuen",
+      "name_zh": "杏花邨",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "HIK",
+      "id": "90",
+      "name_en": "Hin Keng",
+      "name_zh": "顯徑",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "HKU",
+      "id": "82",
+      "name_en": "HKU",
+      "name_zh": "香港大學",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "HOK",
+      "id": "44",
+      "name_en": "Hong Kong",
+      "name_zh": "香港",
+      "lines": [
+        "AEL",
+        "TCL"
+      ]
+    },
+    {
+      "code": "HOM",
+      "id": "84",
+      "name_en": "Ho Man Tin",
+      "name_zh": "何文田",
+      "lines": [
+        "KTL",
+        "TML"
+      ]
+    },
+    {
+      "code": "HUH",
+      "id": "64",
+      "name_en": "Hung Hom",
+      "name_zh": "紅磡",
+      "lines": [
+        "EAL",
+        "TML"
+      ]
+    },
+    {
+      "code": "JOR",
+      "id": "4",
+      "name_en": "Jordan",
+      "name_zh": "佐敦",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "KAT",
+      "id": "91",
+      "name_en": "Kai Tak",
+      "name_zh": "啟德",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "KET",
+      "id": "83",
+      "name_en": "Kennedy Town",
+      "name_zh": "堅尼地城",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "KOB",
+      "id": "13",
+      "name_en": "Kowloon Bay",
+      "name_zh": "九龍灣",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "KOT",
+      "id": "8",
+      "name_en": "Kowloon Tong",
+      "name_zh": "九龍塘",
+      "lines": [
+        "EAL",
+        "KTL"
+      ]
+    },
+    {
+      "code": "KOW",
+      "id": "45",
+      "name_en": "Kowloon",
+      "name_zh": "九龍",
+      "lines": [
+        "AEL",
+        "TCL"
+      ]
+    },
+    {
+      "code": "KSR",
+      "id": "115",
+      "name_en": "Kam Sheung Road",
+      "name_zh": "錦上路",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "KWF",
+      "id": "22",
+      "name_en": "Kwai Fong",
+      "name_zh": "葵芳",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "KWH",
+      "id": "23",
+      "name_en": "Kwai Hing",
+      "name_zh": "葵興",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "KWT",
+      "id": "15",
+      "name_en": "Kwun Tong",
+      "name_zh": "觀塘",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "LAK",
+      "id": "21",
+      "name_en": "Lai King",
+      "name_zh": "茘景",
+      "lines": [
+        "TCL",
+        "TWL"
+      ]
+    },
+    {
+      "code": "LAT",
+      "id": "38",
+      "name_en": "Lam Tin",
+      "name_zh": "藍田",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "LCK",
+      "id": "19",
+      "name_en": "Lai Chi Kok",
+      "name_zh": "茘枝角",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "LET",
+      "id": "88",
+      "name_en": "Lei Tung",
+      "name_zh": "利東",
+      "lines": [
+        "SIL"
+      ]
+    },
+    {
+      "code": "LHP",
+      "id": "57",
+      "name_en": "LOHAS Park",
+      "name_zh": "康城",
+      "lines": [
+        "TKL"
+      ]
+    },
+    {
+      "code": "LMC",
+      "id": "78",
+      "name_en": "Lok Ma Chau",
+      "name_zh": "落馬洲",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "LOF",
+      "id": "9",
+      "name_en": "Lok Fu",
+      "name_zh": "樂富",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "LOP",
+      "id": "117",
+      "name_en": "Long Ping",
+      "name_zh": "朗屏",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "LOW",
+      "id": "76",
+      "name_en": "Lo Wu",
+      "name_zh": "羅湖",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "MEF",
+      "id": "20",
+      "name_en": "Mei Foo",
+      "name_zh": "美孚",
+      "lines": [
+        "TML",
+        "TWL"
+      ]
+    },
+    {
+      "code": "MKK",
+      "id": "65",
+      "name_en": "Mong Kok East",
+      "name_zh": "旺角東",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "MOK",
+      "id": "6",
+      "name_en": "Mong Kok",
+      "name_zh": "旺角",
+      "lines": [
+        "KTL",
+        "TWL"
+      ]
+    },
+    {
+      "code": "MOS",
+      "id": "102",
+      "name_en": "Ma On Shan",
+      "name_zh": "馬鞍山",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "NAC",
+      "id": "53",
+      "name_en": "Nam Cheong",
+      "name_zh": "南昌",
+      "lines": [
+        "TML",
+        "TCL"
+      ]
+    },
+    {
+      "code": "NOP",
+      "id": "31",
+      "name_en": "North Point",
+      "name_zh": "北角",
+      "lines": [
+        "ISL",
+        "TKL"
+      ]
+    },
+    {
+      "code": "NTK",
+      "id": "14",
+      "name_en": "Ngau Tau Kok",
+      "name_zh": "牛頭角",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "OCP",
+      "id": "86",
+      "name_en": "Ocean Park",
+      "name_zh": "海洋公園",
+      "lines": [
+        "SIL"
+      ]
+    },
+    {
+      "code": "OLY",
+      "id": "41",
+      "name_en": "Olympic",
+      "name_zh": "奧運",
+      "lines": [
+        "TCL"
+      ]
+    },
+    {
+      "code": "POA",
+      "id": "52",
+      "name_en": "Po Lam",
+      "name_zh": "寶琳",
+      "lines": [
+        "TKL"
+      ]
+    },
+    {
+      "code": "PRE",
+      "id": "16",
+      "name_en": "Prince Edward",
+      "name_zh": "太子",
+      "lines": [
+        "KTL",
+        "TWL"
+      ]
+    },
+    {
+      "code": "QUB",
+      "id": "32",
+      "name_en": "Quarry Bay",
+      "name_zh": "鰂魚涌",
+      "lines": [
+        "ISL",
+        "TKL"
+      ]
+    },
+    {
+      "code": "RAC",
+      "id": null,
+      "name_en": "Racecourse",
+      "name_zh": "馬場",
+      "lines": [
+        "EAL"
+      ],
+      "notes": "Listed in Next Train API spec v1.7. Race-day station; often returns NT-204 when no service."
+    },
+    {
+      "code": "SHM",
+      "id": "99",
+      "name_en": "Shek Mun",
+      "name_zh": "石門",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "SHS",
+      "id": "75",
+      "name_en": "Sheung Shui",
+      "name_zh": "上水",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "SHT",
+      "id": "68",
+      "name_en": "Sha Tin",
+      "name_zh": "沙田",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "SHW",
+      "id": "26",
+      "name_en": "Sheung Wan",
+      "name_zh": "上環",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "SIH",
+      "id": "119",
+      "name_en": "Siu Hong",
+      "name_zh": "兆康",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "SKM",
+      "id": "7",
+      "name_en": "Shek Kip Mei",
+      "name_zh": "石硤尾",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "SKW",
+      "id": "35",
+      "name_en": "Shau Kei Wan",
+      "name_zh": "筲箕灣",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "SOH",
+      "id": "89",
+      "name_en": "South Horizons",
+      "name_zh": "海怡半島",
+      "lines": [
+        "SIL"
+      ]
+    },
+    {
+      "code": "SSP",
+      "id": "17",
+      "name_en": "Sham Shui Po",
+      "name_zh": "深水埗",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "STW",
+      "id": "97",
+      "name_en": "Sha Tin Wai",
+      "name_zh": "沙田圍",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "SUN",
+      "id": "54",
+      "name_en": "Sunny Bay",
+      "name_zh": "欣澳",
+      "lines": [
+        "DRL",
+        "TCL"
+      ]
+    },
+    {
+      "code": "SUW",
+      "id": "92",
+      "name_en": "Sung Wong Toi",
+      "name_zh": "宋皇臺",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "SWH",
+      "id": "34",
+      "name_en": "Sai Wan Ho",
+      "name_zh": "西灣河",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "SYP",
+      "id": "81",
+      "name_en": "Sai Ying Pun",
+      "name_zh": "西營盤",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "TAK",
+      "id": "33",
+      "name_en": "Tai Koo",
+      "name_zh": "太古",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "TAP",
+      "id": "72",
+      "name_en": "Tai Po Market",
+      "name_zh": "大埔墟",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "TAW",
+      "id": "67",
+      "name_en": "Tai Wai",
+      "name_zh": "大圍",
+      "lines": [
+        "EAL",
+        "TML"
+      ]
+    },
+    {
+      "code": "TIH",
+      "id": "29",
+      "name_en": "Tin Hau",
+      "name_zh": "天后",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "TIK",
+      "id": "49",
+      "name_en": "Tiu Keng Leng",
+      "name_zh": "調景嶺",
+      "lines": [
+        "KTL",
+        "TKL"
+      ]
+    },
+    {
+      "code": "TIS",
+      "id": "118",
+      "name_en": "Tin Shui Wai",
+      "name_zh": "天水圍",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "TKO",
+      "id": "50",
+      "name_en": "Tseung Kwan O",
+      "name_zh": "將軍澳",
+      "lines": [
+        "TKL"
+      ]
+    },
+    {
+      "code": "TKW",
+      "id": "93",
+      "name_en": "To Kwa Wan",
+      "name_zh": "土瓜灣",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "TSH",
+      "id": "100",
+      "name_en": "Tai Shui Hang",
+      "name_zh": "大水坑",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "TST",
+      "id": "3",
+      "name_en": "Tsim Sha Tsui",
+      "name_zh": "尖沙咀",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "TSW",
+      "id": "25",
+      "name_en": "Tsuen Wan",
+      "name_zh": "荃灣",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "TSY",
+      "id": "46",
+      "name_en": "Tsing Yi",
+      "name_zh": "青衣",
+      "lines": [
+        "AEL",
+        "TCL"
+      ]
+    },
+    {
+      "code": "TUC",
+      "id": "43",
+      "name_en": "Tung Chung",
+      "name_zh": "東涌",
+      "lines": [
+        "TCL"
+      ]
+    },
+    {
+      "code": "TUM",
+      "id": "120",
+      "name_en": "Tuen Mun",
+      "name_zh": "屯門",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "TWH",
+      "id": "24",
+      "name_en": "Tai Wo Hau",
+      "name_zh": "大窩口",
+      "lines": [
+        "TWL"
+      ]
+    },
+    {
+      "code": "TWO",
+      "id": "73",
+      "name_en": "Tai Wo",
+      "name_zh": "太和",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "TWW",
+      "id": "114",
+      "name_en": "Tsuen Wan West",
+      "name_zh": "荃灣西",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "UNI",
+      "id": "71",
+      "name_en": "University",
+      "name_zh": "大學",
+      "lines": [
+        "EAL"
+      ]
+    },
+    {
+      "code": "WAC",
+      "id": "27",
+      "name_en": "Wan Chai",
+      "name_zh": "灣仔",
+      "lines": [
+        "ISL"
+      ]
+    },
+    {
+      "code": "WCH",
+      "id": "87",
+      "name_en": "Wong Chuk Hang",
+      "name_zh": "黃竹坑",
+      "lines": [
+        "SIL"
+      ]
+    },
+    {
+      "code": "WHA",
+      "id": "85",
+      "name_en": "Whampoa",
+      "name_zh": "黃埔",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "WKS",
+      "id": "103",
+      "name_en": "Wu Kai Sha",
+      "name_zh": "烏溪沙",
+      "lines": [
+        "TML"
+      ]
+    },
+    {
+      "code": "WTS",
+      "id": "10",
+      "name_en": "Wong Tai Sin",
+      "name_zh": "黃大仙",
+      "lines": [
+        "KTL"
+      ]
+    },
+    {
+      "code": "YAT",
+      "id": "48",
+      "name_en": "Yau Tong",
+      "name_zh": "油塘",
+      "lines": [
+        "KTL",
+        "TKL"
+      ]
+    },
+    {
+      "code": "YMT",
+      "id": "5",
+      "name_en": "Yau Ma Tei",
+      "name_zh": "油麻地",
+      "lines": [
+        "KTL",
+        "TWL"
+      ]
+    },
+    {
+      "code": "YUL",
+      "id": "116",
+      "name_en": "Yuen Long",
+      "name_zh": "元朗",
+      "lines": [
+        "TML"
+      ]
+    }
+  ]
+}
