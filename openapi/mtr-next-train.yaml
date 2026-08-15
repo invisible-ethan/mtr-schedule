@@ -1,0 +1,458 @@
+openapi: 3.1.0
+info:
+  title: Hong Kong MTR Next Train APIs
+  version: "1.7"
+  summary: Unofficial OpenAPI reconstruction of MTR's public next-train endpoints.
+  description: |
+    Reconstructs the public DATA.GOV.HK / MTR Open Data next-train APIs used to
+    capture upcoming MTR arrivals.
+
+    Official sources (MTR Corporation Limited):
+
+    - [Real-time MTR train information](https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data)
+    - [Next Train API Specification v1.7](https://opendata.mtr.com.hk/doc/Next_Train_API_Spec_v1.7.pdf)
+      (13 March 2025)
+    - [Next Train Data Dictionary v1.7](https://opendata.mtr.com.hk/doc/Next_Train_DataDictionary_v1.7.pdf)
+    - [Light Rail Next Train API Specification v1.1](https://opendata.mtr.com.hk/doc/LR_Next_Train_API_Spec_v1.1.pdf)
+      (28 April 2026)
+
+    MTR does not publish an OpenAPI/Swagger file. This document is derived from
+    those PDFs plus live responses captured on 2026-08-15.
+
+    Use of the data is subject to the
+    [DATA.GOV.HK Terms and Conditions](https://data.gov.hk/en/terms-and-conditions).
+    Attribute MTR Corporation Limited and DATA.GOV.HK.
+
+    No API key. CORS is `Access-Control-Allow-Origin: *`. Responses are cached
+    for about 10 seconds (`Cache-Control: public, must-revalidate, max-age=10`).
+  contact:
+    name: MTR Open Data Technical Enquiry
+    email: opendata@mtr.com.hk
+  license:
+    name: DATA.GOV.HK Terms of Use
+    url: https://data.gov.hk/en/terms-and-conditions
+servers:
+  - url: https://rt.data.gov.hk/v1
+    description: HKSAR real-time transport API
+tags:
+  - name: Heavy rail
+    description: Next four trains for 10 MTR heavy-rail lines.
+  - name: Light rail
+    description: Next Light Rail arrivals by numeric station id.
+paths:
+  /transport/mtr/getSchedule.php:
+    get:
+      tags: [Heavy rail]
+      operationId: getMtrSchedule
+      summary: Next trains at one heavy-rail station on one line
+      description: |
+        Returns up to the next four trains in each direction (`UP` / `DOWN`)
+        for a single `(line, sta)` pair.
+
+        Interchange stations must be queried once per line. Example: Admiralty
+        (`ADM`) needs `EAL`, `ISL`, `TWL`, and `SIL` as separate requests.
+
+        The combination of `line` and `sta` must be valid. HTTP status is still
+        200 for many application-level errors; inspect JSON `status`.
+      parameters:
+        - name: line
+          in: query
+          required: true
+          description: Three-letter MTR line code.
+          schema:
+            $ref: "#/components/schemas/LineCode"
+          example: TWL
+        - name: sta
+          in: query
+          required: true
+          description: Three-letter MTR station code on that line.
+          schema:
+            $ref: "#/components/schemas/StationCode"
+          example: ADM
+        - name: lang
+          in: query
+          required: false
+          description: "Language of alert message text. Default English."
+          schema:
+            type: string
+            enum: [EN, TC, en, tc]
+            default: EN
+          example: EN
+      responses:
+        "200":
+          description: |
+            JSON payload. Application success is `status: 1`. Application
+            errors and service alerts also return HTTP 200 with `status: 0`.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ScheduleSuccess"
+                  - $ref: "#/components/schemas/ScheduleAlert"
+                  - $ref: "#/components/schemas/ScheduleError"
+              examples:
+                success:
+                  summary: Tsuen Wan Line at Admiralty (live-shaped)
+                  value:
+                    sys_time: "2026-08-16 01:48:32"
+                    curr_time: "2026-08-16 01:48:26"
+                    data:
+                      TWL-ADM:
+                        curr_time: "2026-08-16 01:48:26"
+                        sys_time: "2026-08-16 01:48:32"
+                        UP:
+                          - seq: "1"
+                            dest: TSW
+                            plat: "1"
+                            time: "2026-08-16 06:07:26"
+                            ttnt: "258"
+                            valid: "Y"
+                            source: "+"
+                        DOWN:
+                          - seq: "1"
+                            dest: CEN
+                            plat: "4"
+                            time: "2026-08-16 06:07:54"
+                            ttnt: "259"
+                            valid: "Y"
+                            source: "+"
+                    isdelay: "N"
+                    status: 1
+                    message: successful
+                eastRail:
+                  summary: East Rail extra fields
+                  value:
+                    sys_time: "2026-08-16 01:48:32"
+                    curr_time: "2026-08-16 01:48:27"
+                    data:
+                      EAL-HUH:
+                        curr_time: "2026-08-16 01:48:27"
+                        sys_time: "2026-08-16 01:48:32"
+                        UP:
+                          - seq: "1"
+                            dest: LOW
+                            plat: "1"
+                            time: "2026-08-16 05:29:30"
+                            ttnt: "221"
+                            valid: "Y"
+                            source: "+"
+                            route: ""
+                            timeType: A
+                    isdelay: "N"
+                    status: 1
+                    message: successful
+                emptyOvernight:
+                  summary: No published trains (after last / before first)
+                  value:
+                    sys_time: "2026-08-16 01:48:27"
+                    curr_time: "2026-08-16 01:48:27"
+                    data:
+                      TKL-TKO:
+                        curr_time: "2026-08-16 01:48:27"
+                        sys_time: "2026-08-16 01:48:27"
+                        UP: []
+                        DOWN: []
+                    isdelay: "N"
+                    status: 1
+                    message: successful
+                dataAbsence:
+                  summary: Documented data-absence payload
+                  value:
+                    sys_time: "-"
+                    curr_time: "-"
+                    data:
+                      TKL-TKO:
+                        curr_time: "-"
+                        sys_time: "-"
+                    status: 1
+                    message: successful
+                    isdelay: "Y"
+                specialArrangement:
+                  summary: Special train service arrangement
+                  value:
+                    status: 0
+                    message: Special train service arrangements are now in place on this line. Please click here for more information.
+                    url: https://www.mtr.com.hk/alert/alert_title_wap.html
+                    cur_time: "2019-06-13 17:34:58"
+                stationSuspended:
+                  summary: Station suspension
+                  value:
+                    status: 0
+                    message: LOW station is suspended
+                missingParams:
+                  summary: Missing line/sta (observed)
+                  value:
+                    resultCode: 0
+                    timestamp: "2026-08-16 01:49:02"
+                    error:
+                      errorCode: NT-301
+                      errorMsg: Please type the line-station.
+                    status: 0
+                    message: Please type the line-station.
+                invalidLine:
+                  summary: Unknown line (observed)
+                  value:
+                    resultCode: 0
+                    timestamp: "2026-08-16 01:49:01"
+                    error:
+                      errorCode: NT-205
+                      errorMsg: XXX line is disabled in CMS.
+                    status: 0
+                    message: XXX line is disabled in CMS.
+                invalidPair:
+                  summary: Line/station mismatch (observed)
+                  value:
+                    resultCode: 0
+                    timestamp: "2026-08-16 01:49:21"
+                    error:
+                      errorCode: NT-204
+                      errorMsg: The contents are empty!
+                    status: 0
+                    message: The contents are empty!
+        "429":
+          description: Too Many Requests (documented; not observed in this investigation).
+        "500":
+          description: Internal Server Error (documented; not observed in this investigation).
+  /transport/mtr/lrt/getSchedule:
+    get:
+      tags: [Light rail]
+      operationId: getLightRailSchedule
+      summary: Next Light Rail trains at one stop
+      description: |
+        Separate API from heavy rail. Identify stops by numeric `station_id`
+        from the Light Rail routes-and-stops CSV, not the three-letter heavy-rail
+        codes. The unofficial path `/transport/mtr/lrnt/getSchedule` returns 404.
+      parameters:
+        - name: station_id
+          in: query
+          required: true
+          description: Light Rail station id.
+          schema:
+            type: integer
+          example: 600
+        - name: with_special
+          in: query
+          required: false
+          description: |
+            `0` (default) regular routes only. `1` includes special routes.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+          example: 1
+      responses:
+        "200":
+          description: Light Rail schedule or end-of-service platforms.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LightRailSchedule"
+        "429":
+          description: Too Many Requests.
+        "500":
+          description: Internal Server Error.
+components:
+  schemas:
+    LineCode:
+      type: string
+      description: Heavy-rail line codes covered by Next Train API v1.7.
+      enum: [AEL, TCL, TML, TKL, EAL, SIL, TWL, ISL, KTL, DRL]
+    StationCode:
+      type: string
+      minLength: 3
+      maxLength: 3
+      description: |
+        Three-letter station code. Must belong to the requested `line`.
+        See `mtr_schedule/stations.json`.
+      example: ADM
+    HkTimestamp:
+      type: string
+      description: "Hong Kong local time without offset, yyyy-MM-dd HH:mm:ss, or '-' when absent."
+      examples:
+        - "2026-08-16 06:07:26"
+        - "-"
+    Train:
+      type: object
+      additionalProperties: true
+      required: [seq, dest, plat, time, ttnt, valid, source]
+      properties:
+        seq:
+          type: string
+          description: "Upcoming-train order, '1' through '4'."
+          enum: ["1", "2", "3", "4"]
+        dest:
+          type: string
+          description: Destination station code.
+          minLength: 3
+          maxLength: 3
+        plat:
+          type: string
+          description: "Platform. May be a single number or a combined value such as 1/3."
+        time:
+          $ref: "#/components/schemas/HkTimestamp"
+          description: Estimated arrival or departure time (Hong Kong local).
+        ttnt:
+          type: string
+          description: |
+            Minutes until the train. Documented as unused ("Dummy N/A") but
+            populated in live data.
+        valid:
+          type: string
+          description: "Documented as unused; live value is typically Y."
+        source:
+          type: string
+          description: "Documented as unused; live values include '+' and '-'."
+        timeType:
+          type: string
+          description: |
+            East Rail only. Official dictionary name is `timetype`; live JSON
+            uses `timeType`. `A` = arrival, `D` = departure.
+          enum: [A, D]
+        route:
+          type: string
+          description: |
+            East Rail only. Empty string for the normal Fo Tan routing;
+            `RAC` when the train runs via Racecourse.
+    DirectionSchedule:
+      type: object
+      additionalProperties: true
+      properties:
+        curr_time:
+          $ref: "#/components/schemas/HkTimestamp"
+        sys_time:
+          $ref: "#/components/schemas/HkTimestamp"
+        UP:
+          type: array
+          items:
+            $ref: "#/components/schemas/Train"
+        DOWN:
+          type: array
+          items:
+            $ref: "#/components/schemas/Train"
+    ScheduleSuccess:
+      type: object
+      additionalProperties: true
+      required: [status, message, data]
+      properties:
+        status:
+          type: integer
+          description: "1 = normal."
+          enum: [1]
+        message:
+          type: string
+          example: successful
+        sys_time:
+          $ref: "#/components/schemas/HkTimestamp"
+        curr_time:
+          $ref: "#/components/schemas/HkTimestamp"
+        isdelay:
+          type: string
+          description: |
+            Official dictionary: `Y` delayed / `N` on time. Also used as a
+            data-absence flag (`Y` with `"-"` timestamps). Overnight empty
+            arrays can still have `isdelay: N`.
+          enum: [Y, N]
+        data:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/DirectionSchedule"
+          description: "Map keyed by {LINE}-{STA}, for example TWL-ADM."
+    ScheduleAlert:
+      type: object
+      additionalProperties: true
+      required: [status, message]
+      properties:
+        status:
+          type: integer
+          enum: [0]
+        message:
+          type: string
+        url:
+          type: string
+          format: uri
+        cur_time:
+          $ref: "#/components/schemas/HkTimestamp"
+          description: "Alert payloads use cur_time, not curr_time."
+    ScheduleError:
+      type: object
+      additionalProperties: true
+      required: [status, message]
+      properties:
+        status:
+          type: integer
+          enum: [0]
+        message:
+          type: string
+        resultCode:
+          type: integer
+        timestamp:
+          $ref: "#/components/schemas/HkTimestamp"
+        error:
+          type: object
+          properties:
+            errorCode:
+              type: string
+              examples: [NT-204, NT-205, NT-301]
+            errorMsg:
+              type: string
+    LightRailRoute:
+      type: object
+      additionalProperties: true
+      properties:
+        train_length:
+          type: integer
+        arrival_departure:
+          type: string
+          description: "A = arrival, D = departure."
+        dest_en:
+          type: string
+        dest_ch:
+          type: string
+        time_en:
+          type: string
+          description: "Human-readable ETA such as '5 min', or '-'."
+        time_ch:
+          type: string
+        route_no:
+          type: string
+        stop:
+          type: integer
+        special:
+          type: integer
+          enum: [0, 1]
+        additionalInfo1:
+          type: string
+        routeRemarkEng2:
+          type: string
+          nullable: true
+        routeRemarkChi2:
+          type: string
+          nullable: true
+    LightRailPlatform:
+      type: object
+      additionalProperties: true
+      required: [platform_id]
+      properties:
+        platform_id:
+          type: integer
+        end_service_status:
+          type: integer
+          description: Present when the platform has ended service.
+        route_list:
+          type: array
+          items:
+            $ref: "#/components/schemas/LightRailRoute"
+    LightRailSchedule:
+      type: object
+      additionalProperties: true
+      required: [status, system_time, platform_list]
+      properties:
+        status:
+          type: integer
+          description: "Live overnight capture used 2 for end of service; spec example uses 1."
+        system_time:
+          $ref: "#/components/schemas/HkTimestamp"
+        platform_list:
+          type: array
+          items:
+            $ref: "#/components/schemas/LightRailPlatform"

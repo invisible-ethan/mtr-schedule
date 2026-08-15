@@ -1,0 +1,44 @@
+{
+  "sys_time": "2026-08-16 01:48:32",
+  "curr_time": "2026-08-16 01:48:26",
+  "data": {
+    "TWL-ADM": {
+      "curr_time": "2026-08-16 01:48:26",
+      "sys_time": "2026-08-16 01:48:32",
+      "UP": [
+        {
+          "seq": "1",
+          "dest": "TSW",
+          "plat": "1",
+          "time": "2026-08-16 06:07:26",
+          "ttnt": "258",
+          "valid": "Y",
+          "source": "+"
+        },
+        {
+          "seq": "2",
+          "dest": "TSW",
+          "plat": "1",
+          "time": "2026-08-16 06:17:23",
+          "ttnt": "268",
+          "valid": "Y",
+          "source": "+"
+        }
+      ],
+      "DOWN": [
+        {
+          "seq": "1",
+          "dest": "CEN",
+          "plat": "4",
+          "time": "2026-08-16 06:07:54",
+          "ttnt": "259",
+          "valid": "Y",
+          "source": "+"
+        }
+      ]
+    }
+  },
+  "isdelay": "N",
+  "status": 1,
+  "message": "successful"
+}

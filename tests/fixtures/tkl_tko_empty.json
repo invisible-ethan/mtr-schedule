@@ -1,0 +1,15 @@
+{
+  "sys_time": "2026-08-16 01:48:27",
+  "curr_time": "2026-08-16 01:48:27",
+  "data": {
+    "TKL-TKO": {
+      "curr_time": "2026-08-16 01:48:27",
+      "sys_time": "2026-08-16 01:48:27",
+      "UP": [],
+      "DOWN": []
+    }
+  },
+  "isdelay": "N",
+  "status": 1,
+  "message": "successful"
+}
